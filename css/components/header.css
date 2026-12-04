@@ -1,0 +1,374 @@
+/*! ==========================================================================
+   HEADER / NAVIGATION — Unified Glassmorphism Header
+   ========================================================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-xl);
+  background: color-mix(in srgb, var(--color-bg-deep) 90%, transparent);
+  backdrop-filter: blur(var(--blur-lg));
+  -webkit-backdrop-filter: blur(var(--blur-lg));
+  border-bottom: 1px solid var(--color-border-glass);
+  box-shadow: var(--shadow-glass);
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-accent-purple-dim) 20%,
+    var(--color-accent-cyan-dim) 50%,
+    var(--color-accent-pink-dim) 80%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-smooth) var(--ease-out);
+}
+
+.header:hover::before {
+  opacity: 0.4;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: 1.35rem;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  letter-spacing: var(--tracking-tight);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.logo:hover {
+  transform: scale(1.02);
+}
+
+.logo__mark {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-purple),
+    var(--color-accent-pink),
+    var(--color-accent-cyan)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-lg);
+  margin-left: auto;
+}
+
+.nav a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-weight: var(--weight-medium);
+  font-size: 0.9rem;
+  letter-spacing: var(--tracking-normal);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  transition: all var(--duration-fast) var(--ease-out);
+  position: relative;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-purple),
+    var(--color-accent-cyan)
+  );
+  border-radius: 1px;
+  transform: translateX(-50%);
+  transition: width var(--duration-normal) var(--ease-out);
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+  color: var(--color-text-primary);
+}
+
+.nav a:hover::after,
+.nav a[aria-current="page"]::after {
+  width: 80%;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/*! Mobile menu */
+.mobile-menu {
+  display: none;
+}
+
+.mobile-menu__summary {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font-size: 1.5rem;
+  line-height: 1;
+  list-style: none;
+  cursor: pointer;
+  background: var(--glass-base);
+  border: 1px solid var(--color-border-glass);
+  border-radius: var(--radius-full);
+  color: var(--color-text-primary);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.mobile-menu__summary:hover {
+  background: var(--glass-elevated);
+  border-color: var(--color-border-glass-hover);
+  transform: scale(1.05);
+}
+
+.mobile-menu__summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu__summary::before {
+  content: "☰";
+}
+
+.mobile-menu[open] > .mobile-menu__summary::before {
+  content: "✕";
+}
+
+/*! Панель позиционируется относительно .header */
+.mobile-menu__nav {
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  left: var(--space-md);
+  right: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  background: var(--glass-strong);
+  border: 1px solid var(--color-border-glass);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(var(--blur-lg));
+  -webkit-backdrop-filter: blur(var(--blur-lg));
+  box-shadow: var(--shadow-lg);
+  animation: slide-down var(--duration-normal) var(--ease-out);
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mobile-menu__nav a {
+  padding: var(--space-sm) var(--space-md);
+  font-weight: var(--weight-semibold);
+  font-size: 1rem;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.mobile-menu__nav a:hover {
+  background: var(--color-accent-purple-dim);
+  color: var(--color-accent-purple-soft);
+}
+
+/*! Якоря навигации по центру заголовка */
+.header__anchors {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--glass-base);
+  border: 1px solid var(--color-border-dim);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(var(--blur-sm));
+  -webkit-backdrop-filter: blur(var(--blur-sm));
+}
+
+.anchor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-sm);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  transition: all var(--duration-fast) var(--ease-out);
+  white-space: nowrap;
+}
+
+.anchor:hover {
+  color: var(--color-text-primary);
+  background: var(--color-accent-purple-dim);
+}
+
+.anchor:focus-visible {
+  outline: 2px solid var(--color-brand-purple);
+  outline-offset: 2px;
+}
+
+/*! Улучшенная кнопка синхронизации */
+.github-sync {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  font-family: var(--font-ui);
+  font-weight: var(--weight-semibold);
+  font-size: 0.85rem;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-purple),
+    #7b1fa2,
+    var(--color-accent-pink)
+  );
+  background-size: 200% 200%;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow:
+    0 4px 16px rgba(139, 92, 246, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  animation: sync-gradient-shift 3s ease-in-out infinite;
+  transition: all var(--duration-smooth) var(--ease-out);
+}
+
+.github-sync:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 24px rgba(139, 92, 246, 0.4),
+    0 0 20px rgba(244, 114, 182, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.github-sync:active {
+  transform: translateY(0);
+}
+
+.github-sync__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  animation: sync-spin 4s linear infinite;
+}
+
+.github-sync:hover .github-sync__icon {
+  animation-duration: 1s;
+}
+
+.github-sync__text {
+  letter-spacing: var(--tracking-micro);
+}
+
+@keyframes sync-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes sync-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*! Mobile: скрываем якоря на узких экранах */
+@media (max-width: 760px) {
+  .mobile-menu {
+    display: block;
+  }
+  .nav {
+    display: none;
+  }
+  .header__anchors {
+    display: none;
+  }
+}
+
+/*! Low performance: упрощаем анимации */
+html.perf-low .github-sync,
+html.net-economy .github-sync,
+html.low-battery .github-sync,
+html.reduce-motion .github-sync {
+  animation: none;
+  background: linear-gradient(135deg, var(--color-accent-purple), #7b1fa2);
+}
+
+html.perf-low .github-sync__icon,
+html.net-economy .github-sync__icon,
+html.low-battery .github-sync__icon,
+html.reduce-motion .github-sync__icon {
+  animation: none;
+}
+
+/*! Header variant for lab pages - slightly more compact */
+.header--lab {
+  padding: var(--space-sm) var(--space-xl);
+}
+
+.header--lab .logo {
+  font-size: 1.2rem;
+}
+
+.header--lab .logo__mark {
+  font-size: 1.35rem;
+}
+
+/*! Header variant for sync page */
+.header--sync {
+  padding: var(--space-md) var(--space-xl);
+}
+
+.header--sync .logo {
+  font-size: 1.25rem;
+}
